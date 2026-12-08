@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
+import { StatusChart } from '../components/DataCharts';
 
 const FLOW = ['booked', 'in-transit', 'out-for-delivery', 'delivered'];
 const FILTERS = ['All', ...FLOW, 'cancelled'];
@@ -64,8 +65,9 @@ export default function AgentPanel() {
     (!normalized || [parcel.trackingId, parcel.destinationCity, parcel.customerId?.name, parcel.customerId?.email].some(value => value?.toLowerCase().includes(normalized))));
   const activeCount = parcels.filter(parcel => !['delivered', 'cancelled'].includes(parcel.status)).length;
   return <div className="dashboard-page agent-page">
-    <section className="agent-hero"><div><span className="eyebrow">AGENT WORKSPACE</span><h1>Keep deliveries moving, {customer?.name?.split(' ')[0] || 'agent'}.</h1><p>Review recent parcels, update the next status, and manage hub availability.</p></div><button className="button button-white" onClick={refresh} disabled={loading}>↻ Refresh data</button></section>
+    <section className="agent-hero"><div><span className="eyebrow">AGENT / OPERATIONS ACCESS</span><h1>Delivery control</h1><p>{customer?.name?.split(' ')[0] || 'Agent'} · Change booked parcels to in transit, advance later statuses, and control hub availability.</p></div><button className="button button-white" onClick={refresh} disabled={loading}>↻ Refresh data</button></section>
     <section className="metric-grid" aria-label="Agent summary"><div className="metric-card"><span className="metric-icon">▣</span><span>Recent parcels</span><strong>{loading ? '—' : parcels.length}</strong><small>Latest 100 bookings</small></div><div className="metric-card"><span className="metric-icon">↗</span><span>In progress</span><strong>{loading ? '—' : activeCount}</strong><small>Need a next update</small></div><div className="metric-card"><span className="metric-icon">◉</span><span>Active hubs</span><strong>{loading ? '—' : hubs.filter(hub => hub.isOperational).length}</strong><small>Accepting new parcels</small></div></section>
+    {!loading && !error && <StatusChart parcels={parcels} />}
     {error && <p className="error alert" role="alert">{error}</p>}{notice && <p className="success alert" role="status">{notice}</p>}
     <section className="section-block"><div className="section-heading"><div><span className="eyebrow">OPERATIONS</span><h2>Manage your network</h2></div><p>Status changes follow the delivery flow one step at a time.</p></div>
       <div className="tabs" role="tablist"><button role="tab" aria-selected={tab === 'parcels'} className={tab === 'parcels' ? 'active' : ''} onClick={() => setTab('parcels')}>Parcels <span>{parcels.length}</span></button><button role="tab" aria-selected={tab === 'hubs'} className={tab === 'hubs' ? 'active' : ''} onClick={() => setTab('hubs')}>Hubs <span>{hubs.length}</span></button></div>

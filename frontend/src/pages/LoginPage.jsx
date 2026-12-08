@@ -39,7 +39,7 @@ export default function LoginPage() {
     finally { setBusy(false); }
   }
   const showRegister = !isAgent && mode === 'register';
-  return <div className="auth-layout"><section className="form-panel auth-form"><Link className="back-link" to="/">← Back to portals</Link><span className="eyebrow">{isAgent ? 'AGENT WORKSPACE' : 'CUSTOMER PORTAL'}</span><h1>{showRegister ? 'Create your account' : isAgent ? 'Welcome back, agent.' : 'Welcome back.'}</h1><p>{showRegister ? 'Start booking and tracking parcels.' : isAgent ? 'Sign in to manage deliveries and hubs.' : 'Sign in to keep every delivery in view.'}</p>
+  return <div className="auth-layout"><section className="form-panel auth-form"><Link className="back-link" to="/">← Back to portals</Link><span className="eyebrow">ACCOUNT TYPE</span><div className="role-picker" aria-label="Choose account type"><Link className={!isAgent ? 'selected' : ''} to="/login/customer">Customer</Link><Link className={isAgent ? 'selected' : ''} to="/login/agent">Delivery agent</Link></div><span className="eyebrow">{isAgent ? 'AGENT WORKSPACE' : 'CUSTOMER PORTAL'}</span><h1>{showRegister ? 'Create your account' : isAgent ? 'Agent sign in' : 'Customer sign in'}</h1><p>{showRegister ? 'Start booking and tracking parcels.' : isAgent ? 'Sign in to update delivery statuses and hub availability.' : 'Sign in to book and track your deliveries.'}</p>
     <form onSubmit={submit}>
       {showRegister && <label>Name<input required value={name} onChange={e => setName(e.target.value)} /></label>}
       <label>Email<input type="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>

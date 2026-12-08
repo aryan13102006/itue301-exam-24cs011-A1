@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
 import ParcelCard from '../components/ParcelCard';
+import { WeeklyChart } from '../components/DataCharts';
 
 export default function CustomerDashboard() {
   const { customer, token, logout } = useAuth();
@@ -26,6 +27,7 @@ export default function CustomerDashboard() {
       <div className="metric-card"><span className="metric-icon">↗</span><span>On the move</span><strong>{loading ? '—' : activeCount}</strong><small>Booked or in transit</small></div>
       <div className="metric-card"><span className="metric-icon">✓</span><span>Delivered</span><strong>{loading ? '—' : deliveredCount}</strong><small>Reached their destination</small></div>
     </section>
+    {!loading && !error && <WeeklyChart parcels={parcels} />}
     <section className="section-block"><div className="section-heading"><div><span className="eyebrow">AT A GLANCE</span><h2>Recent parcels</h2></div><Link className="link-arrow" to="/my-parcels">View all parcels →</Link></div>
       {loading && <p role="status">Loading your parcels…</p>}{error && <p className="error" role="alert">{error}</p>}
       {!loading && !error && parcels.length === 0 && <div className="empty-state"><span className="empty-icon">▢</span><h3>Your first delivery starts here</h3><p>Book a parcel and its progress will appear on this dashboard.</p><Link className="button button-primary" to="/book">Book your first parcel</Link></div>}
