@@ -9,9 +9,9 @@ ITUE301 Set A - roll number **24cs011**, batch **A1**. The required public repos
 3. In `backend`, run `npm install`, `npm run seed`, then `npm start` (or `node server.js`). The API defaults to port 4000.
 4. Copy `frontend/.env.example` to `frontend/.env`; set `VITE_API_URL` to the API base URL, including `/api/v1`.
 5. In `frontend`, run `npm install` then `npm run dev`. Open the URL printed by Vite.
-6. Open the website's role-selection page. Customers choose **I'm a customer**, then **Create account** and enter a password of at least 8 characters. Registration signs them in automatically. Agents choose **I'm a delivery agent** and sign in with a separately provisioned agent account. The public register route always assigns `customer`.
+6. Open the website's role-selection page. Customers choose **Book and track**, then **Create account** and enter a password of at least 8 characters. Registration signs them in automatically. Agents choose **Move the network** and sign in with a separately provisioned agent account. The public register route always assigns `customer`.
 
-To provision an agent without exposing an agent-signup route, set `AGENT_NAME`, `AGENT_EMAIL`, and `AGENT_PASSWORD` in the ignored `backend/.env`, then run `npm run provision-agent` in `backend`. This local installation already has an agent account at `agent@swiftparcel.local`; its private password is in `backend/.env` and is never committed. The account can also be assigned role `agent` directly in Compass.
+To provision an agent without exposing an agent-signup route, set `AGENT_NAME`, `AGENT_EMAIL`, and `AGENT_PASSWORD` in the ignored `backend/.env`, then run `npm run provision-agent` in `backend`. The account can also be assigned role `agent` directly in Compass. Never commit `.env` or a real password.
 
 The website now has a role-selection landing page, a customer overview, booking and parcel pages, and a lazy-loaded agent workspace. Customers can search, filter, sort, and cancel their own booked parcels. Agents can search recent parcels, advance status one step at a time, and pause or reactivate hubs. The agent list shows the latest 100 parcels.
 
@@ -39,10 +39,10 @@ The Agent Panel uses `React.lazy` and `Suspense`. These readings came from `npm 
 
 | Build | Main JS bundle size |
 |---|---:|
-| Before lazy loading | 290.51 kB (gzip 90.70 kB) |
-| After lazy loading | 284.53 kB (gzip 89.60 kB) |
+| Before lazy loading | 294.10 kB (gzip 91.67 kB) |
+| After lazy loading | 288.08 kB (gzip 90.58 kB) |
 
-The final build creates a separate 7.21 kB `AgentPanel` chunk and reduces the main JS chunk by 5.98 kB. Capture the final build output showing the separate chunk. In DevTools Network, select Slow 3G, load `/customer`, clear the Network log, then open `/agent` with an agent account and capture the newly downloaded chunk.
+The final build creates a separate 7.26 kB `AgentPanel` chunk and reduces the main JS chunk by 6.02 kB. Capture the final build output showing the separate chunk. To see the **production** chunk in DevTools, run `npm run preview` after building, sign in as an agent at the preview URL, select Slow 3G and Disable cache in Network, and capture the `AgentPanel-*.js` request when opening `/agent`. Vite's development server does not serve the production chunk.
 
 ## Cache response times
 
