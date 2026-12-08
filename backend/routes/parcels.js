@@ -36,6 +36,15 @@ router.get('/my', authorize('customer'), async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+router.get('/agent', authorize('agent'), async (req, res, next) => {
+  try {
+    const parcels = await Parcel.find().sort({ createdAt: -1 }).limit(100)
+      .populate('originHubId', 'name city')
+      .populate('customerId', 'name email');
+    res.json({ success: true, parcels });
+  } catch (error) { next(error); }
+});
+
 router.patch('/:id/cancel', async (req, res, next) => {
   try {
     const parcel = await Parcel.findById(req.params.id);
@@ -56,9 +65,13 @@ router.patch('/:id/status', authorize('agent'), async (req, res, next) => {
     if (!nextStatus || req.body?.status !== nextStatus) {
       return res.status(400).json({ success: false, message: `Next status must be ${nextStatus || 'none; parcel is final'}` });
     }
-    parcel.status = nextStatus;
-    await parcel.save();
-    res.json({ success: true, parcel });
+    const updated = await Parcel.findOneAndUpdate(
+      { _id: parcel.id, status: parcel.status },
+      { $set: { status: nextStatus } },
+      { new: true, runValidators: true }
+    );
+    if (!updated) return res.status(409).json({ success: false, message: 'Status changed. Refresh and try again.' });
+    res.json({ success: true, parcel: updated });
   } catch (error) { next(error); }
 });
 

@@ -9,7 +9,11 @@ ITUE301 Set A - roll number **24cs011**, batch **A1**. The required public repos
 3. In `backend`, run `npm install`, `npm run seed`, then `npm start` (or `node server.js`). The API defaults to port 4000.
 4. Copy `frontend/.env.example` to `frontend/.env`; set `VITE_API_URL` to the API base URL, including `/api/v1`.
 5. In `frontend`, run `npm install` then `npm run dev`. Open the URL printed by Vite.
-6. On the website, choose **Create account** and enter your name, email, and a password of at least 8 characters. Registration signs you in automatically. To test agent access, change that account's `role` to `agent` directly in MongoDB, then log in again. The public register route always assigns `customer`.
+6. Open the website's role-selection page. Customers choose **I'm a customer**, then **Create account** and enter a password of at least 8 characters. Registration signs them in automatically. Agents choose **I'm a delivery agent** and sign in with a separately provisioned agent account. The public register route always assigns `customer`.
+
+To provision an agent without exposing an agent-signup route, set `AGENT_NAME`, `AGENT_EMAIL`, and `AGENT_PASSWORD` in the ignored `backend/.env`, then run `npm run provision-agent` in `backend`. This local installation already has an agent account at `agent@swiftparcel.local`; its private password is in `backend/.env` and is never committed. The account can also be assigned role `agent` directly in Compass.
+
+The website now has a role-selection landing page, a customer overview, booking and parcel pages, and a lazy-loaded agent workspace. Customers can search, filter, sort, and cancel their own booked parcels. Agents can search recent parcels, advance status one step at a time, and pause or reactivate hubs. The agent list shows the latest 100 parcels.
 
 MongoDB collections are named exactly `Customer`, `Hub`, and `Parcel`. `npm run seed` adds three hubs, with Surat South initially non-operational. The seed is safe to rerun.
 
@@ -25,6 +29,7 @@ MongoDB collections are named exactly `Customer`, `Hub`, and `Parcel`. `npm run 
 | GET | `/api/v1/parcels/my` | Customer |
 | PATCH | `/api/v1/parcels/:id/cancel` | Owner |
 | PATCH | `/api/v1/parcels/:id/status` | Agent |
+| GET | `/api/v1/parcels/agent` | Agent |
 
 The API reaches **Richardson Maturity Model level 2**: it exposes resource URLs and uses HTTP methods and status codes consistently. It does not supply hypermedia links that guide clients through state transitions, so it does not reach level 3.
 
@@ -34,10 +39,10 @@ The Agent Panel uses `React.lazy` and `Suspense`. These readings came from `npm 
 
 | Build | Main JS bundle size |
 |---|---:|
-| Before lazy loading | 271.98 kB (gzip 86.32 kB) |
-| After lazy loading | 273.04 kB (gzip 86.73 kB) |
+| Before lazy loading | 290.51 kB (gzip 90.70 kB) |
+| After lazy loading | 284.53 kB (gzip 89.60 kB) |
 
-The final build creates a separate 0.21 kB `AgentPanel` chunk. The main chunk is slightly larger because the panel is only a tiny placeholder and lazy-loading runtime overhead exceeds the moved code. Capture the final build output showing the separate chunk. In DevTools Network, select Slow 3G, load `/my-parcels`, clear the Network log, then open `/agent` with an agent account and capture the newly downloaded chunk.
+The final build creates a separate 7.21 kB `AgentPanel` chunk and reduces the main JS chunk by 5.98 kB. Capture the final build output showing the separate chunk. In DevTools Network, select Slow 3G, load `/customer`, clear the Network log, then open `/agent` with an agent account and capture the newly downloaded chunk.
 
 ## Cache response times
 

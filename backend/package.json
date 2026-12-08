@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "seed": "node seed.js"
+    "seed": "node seed.js",
+    "provision-agent": "node provision-agent.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
