@@ -1,0 +1,108 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 1502 >>
+stream
+0.09 0.17 0.27 rg BT /F2 21 Tf 45 800 Td (SwiftParcel Courier Booking & Tracking System) Tj ET
+0.09 0.17 0.27 rg BT /F1 10 Tf 45 771 Td (ITUE301 Set A  |  Roll 24cs011  |  Batch A1  |  8 December 2026) Tj ET
+0.66 0.06 0.13 rg BT /F2 15 Tf 45 743 Td (DRAFT - NOT READY FOR SUBMISSION) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 720 Td (Genuine screenshots and measurements are still required. The source repository contains the) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 701 Td (React frontend and Express/Mongoose backend.) Tj ET
+0.07 0.31 0.53 rg BT /F2 16 Tf 45 665 Td (1. Frontend and lazy loading) Tj ET
+0.52 0.64 0.75 RG 1.2 w 45 577 505 64 re S
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 621 Td (Insert genuine screenshot: MyParcelsPage with ParcelCards, status badges) Tj ET
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 607 Td (and filter.) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 563 Td (Before lazy loading: pending measured main JS bundle size.) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 544 Td (After lazy loading: pending measured main JS bundle size.) Tj ET
+0.52 0.64 0.75 RG 1.2 w 45 461 505 64 re S
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 505 Td (Insert genuine screenshot: Vite build output showing a separate AgentPanel) Tj ET
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 491 Td (chunk.) Tj ET
+0.52 0.64 0.75 RG 1.2 w 45 383 505 64 re S
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 427 Td (Insert genuine screenshot: DevTools Network under Slow 3G, AgentPanel chunk) Tj ET
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 413 Td (fetched on /agent.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 1888 >>
+stream
+0.07 0.31 0.53 rg BT /F2 16 Tf 45 788 Td (2. REST API and database validation) Tj ET
+0.52 0.64 0.75 RG 1.2 w 45 700 505 64 re S
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 744 Td (Insert genuine screenshot: Postman POST /api/v1/parcels returning 201 and a) Tj ET
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 730 Td (tracking ID.) Tj ET
+0.52 0.64 0.75 RG 1.2 w 45 622 505 64 re S
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 666 Td (Insert genuine screenshot: Postman showing a 400 validation or 409) Tj ET
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 652 Td (duplicate response.) Tj ET
+0.52 0.64 0.75 RG 1.2 w 45 544 505 64 re S
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 588 Td (Insert genuine screenshot: MongoDB Compass or Atlas showing a saved Parcel) Tj ET
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 574 Td (document.) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 530 Td (Richardson maturity: Level 2. Resource URLs, HTTP methods and status codes are used.) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 511 Td (Hypermedia links are not provided.) Tj ET
+0.07 0.31 0.53 rg BT /F2 16 Tf 45 475 Td (3. Cache response times) Tj ET
+0.09 0.17 0.27 rg BT /F2 11 Tf 45 451 Td (Sample       MISS \(ms\)       HIT \(ms\)) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 432 Td (1                 Pending          Pending) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 413 Td (2                 Pending          Pending) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 394 Td (3                 Pending          Pending) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 375 Td (Average      Pending          Pending) Tj ET
+0.52 0.64 0.75 RG 1.2 w 45 292 505 64 re S
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 336 Td (Insert genuine screenshot: Postman headers showing X-Cache: MISS followed) Tj ET
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 322 Td (by X-Cache: HIT.) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 278 Td (Interpret the measured average difference after recording three MISS and three HIT responses.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1466 >>
+stream
+0.07 0.31 0.53 rg BT /F2 16 Tf 45 788 Td (4. Asynchronous event evidence) Tj ET
+0.52 0.64 0.75 RG 1.2 w 45 674 505 90 re S
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 744 Td (Insert genuine screenshot: POST requestLogger 201 line before [NOTIFY]) Tj ET
+0.33 0.41 0.50 rg BT /F1 10 Tf 56 730 Td (done, with timestamps.) Tj ET
+0.07 0.31 0.53 rg BT /F2 16 Tf 45 648 Td (5. Scaling analysis) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 624 Td (Three backend instances each hold separate node-cache entries. A hub update on one cannot) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 605 Td (invalidate the other two. Replace it with a shared Redis cache.) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 581 Td (In-process EventEmitter notifications can be lost on restart and cannot be shared across) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 562 Td (instances. Use a durable queue and separate workers. API instances then keep no durable state) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 543 Td (in process, supporting stateless scaling behind a load balancer.) Tj ET
+0.09 0.17 0.27 rg BT /F2 14 Tf 45 499 Td (Submission checklist) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 477 Td (Replace all placeholders with actual screenshots and values. Publish the public repository) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 458 Td (itue301-exam-24cs011-A1, record the final commit SHA, and submit both the link and this) Tj ET
+0.09 0.17 0.27 rg BT /F1 11 Tf 45 439 Td (completed PDF through the faculty form.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+10 0 obj
+<< /Type /Catalog /Pages 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000001708 00000 n 
+0000001844 00000 n 
+0000003784 00000 n 
+0000003920 00000 n 
+0000005438 00000 n 
+0000005574 00000 n 
+0000005643 00000 n 
+trailer
+<< /Size 11 /Root 10 0 R >>
+startxref
+5693
+%%EOF
