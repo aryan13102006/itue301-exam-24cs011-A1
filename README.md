@@ -4,7 +4,7 @@ ITUE301 Set A - roll number **24cs011**, batch **A1**. The required public repos
 
 ## Run locally
 
-1. Install Node.js and MongoDB. Start MongoDB locally or obtain a MongoDB Atlas URI.
+1. Install Node.js and MongoDB Community Server. On this PC, run `powershell -ExecutionPolicy Bypass -File backend/start-local-mongo.ps1` from the project root to start the installed server with persistent data under `%LOCALAPPDATA%\SwiftParcelMongo\data`. In Compass, connect to `mongodb://127.0.0.1:27017`.
 2. Copy `backend/.env.example` to `backend/.env` and set `MONGO_URI`, a long random `JWT_SECRET`, and `PORT`.
 3. In `backend`, run `npm install`, `npm run seed`, then `npm start` (or `node server.js`). The API defaults to port 4000.
 4. Copy `frontend/.env.example` to `frontend/.env`; set `VITE_API_URL` to the API base URL, including `/api/v1`.
@@ -30,14 +30,14 @@ The API reaches **Richardson Maturity Model level 2**: it exposes resource URLs 
 
 ## Frontend performance evidence
 
-The Agent Panel uses `React.lazy` and `Suspense`. The two size readings below must be filled from actual `npm run build` output in the same environment. A baseline build requires temporarily changing the lazy import in `frontend/src/App.jsx` to a static import; restore the lazy import for the final build. Record the main entry chunk size printed by Vite, with the same dependency versions and build settings for both builds.
+The Agent Panel uses `React.lazy` and `Suspense`. These readings came from `npm run build` with Vite 6.4.6 and the same dependencies and build settings. For the baseline, `AgentPanel` was temporarily statically imported; the lazy import was restored for the final build.
 
 | Build | Main JS bundle size |
 |---|---:|
-| Before lazy loading | Pending measured build |
-| After lazy loading | Pending measured build |
+| Before lazy loading | 270.94 kB (gzip 86.10 kB) |
+| After lazy loading | 272.00 kB (gzip 86.51 kB) |
 
-Capture the final build output showing the separate `AgentPanel` chunk. In DevTools Network, select Slow 3G, load `/my-parcels`, clear the Network log, then open `/agent` with an agent account and capture the newly downloaded chunk.
+The final build creates a separate 0.21 kB `AgentPanel` chunk. The main chunk is slightly larger because the panel is only a tiny placeholder and lazy-loading runtime overhead exceeds the moved code. Capture the final build output showing the separate chunk. In DevTools Network, select Slow 3G, load `/my-parcels`, clear the Network log, then open `/agent` with an agent account and capture the newly downloaded chunk.
 
 ## Cache response times
 
