@@ -9,7 +9,7 @@ ITUE301 Set A - roll number **24cs011**, batch **A1**. The required public repos
 3. In `backend`, run `npm install`, `npm run seed`, then `npm start` (or `node server.js`). The API defaults to port 4000.
 4. Copy `frontend/.env.example` to `frontend/.env`; set `VITE_API_URL` to the API base URL, including `/api/v1`.
 5. In `frontend`, run `npm install` then `npm run dev`. Open the URL printed by Vite.
-6. Register a customer with `POST /api/v1/auth/register` (`name`, `email`, `password`, `phone`). Sign in on the web page. To test agent access, change that account's `role` to `agent` directly in MongoDB, then log in again. The public register route always assigns `customer`.
+6. On the website, choose **Create account** and enter your name, email, and a password of at least 8 characters. Registration signs you in automatically. To test agent access, change that account's `role` to `agent` directly in MongoDB, then log in again. The public register route always assigns `customer`.
 
 MongoDB collections are named exactly `Customer`, `Hub`, and `Parcel`. `npm run seed` adds three hubs, with Surat South initially non-operational. The seed is safe to rerun.
 
@@ -34,8 +34,8 @@ The Agent Panel uses `React.lazy` and `Suspense`. These readings came from `npm 
 
 | Build | Main JS bundle size |
 |---|---:|
-| Before lazy loading | 270.94 kB (gzip 86.10 kB) |
-| After lazy loading | 272.00 kB (gzip 86.51 kB) |
+| Before lazy loading | 271.98 kB (gzip 86.32 kB) |
+| After lazy loading | 273.04 kB (gzip 86.73 kB) |
 
 The final build creates a separate 0.21 kB `AgentPanel` chunk. The main chunk is slightly larger because the panel is only a tiny placeholder and lazy-loading runtime overhead exceeds the moved code. Capture the final build output showing the separate chunk. In DevTools Network, select Slow 3G, load `/my-parcels`, clear the Network log, then open `/agent` with an agent account and capture the newly downloaded chunk.
 
